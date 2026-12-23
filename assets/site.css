@@ -306,3 +306,10 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .truss{display:block;width:100%;height:auto;margin:-.6rem auto}
 .team article h3{text-align:center}
 .team,.team article{min-width:0}
+
+/* --- λογότυπα πελατών: πάντα σε λευκό πλακίδιο, γιατί τα γράμματά τους είναι σκούρα --- */
+.aud{padding-bottom:0}.clients{padding-block:clamp(2.5rem,5vw,4rem)}
+.logos{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.logos li{flex:0 1 calc(25% - .75rem);min-width:200px;height:132px;background:#fff;border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;padding:.4rem 1rem;color:#1E1A1C;text-align:center;font-weight:700}
+.logos img{max-width:100%;width:auto;height:auto;object-fit:contain}
+@media (max-width:520px){.logos{gap:.7rem}.logos li{flex-basis:calc(50% - .35rem);min-width:0;height:104px;padding:.4rem .6rem}.logos img{max-height:84px!important}}
