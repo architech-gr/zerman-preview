@@ -283,9 +283,11 @@ dialog.search::backdrop{background:rgba(20,16,18,.55)}
 
 @media print{.site-head,.site-foot,.side,.progress,.btn,.finder{display:none!important}body{background:#fff;color:#000}.prose{max-width:none}}
 
-/* --- πλήρης στοίχιση με συλλαβισμό σε όλο το τρέχον κείμενο· τίτλοι, ετικέτες και κουμπιά μένουν αριστερά --- */
-main p,main li,main dd,.ans{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:7 3 3}
-main .eyebrow,main .mono,main .meta,main .crumbs,main .crumbs li,main .row,main .status,main .panel li,main nav li,main .finder li,main address{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+/* --- πλήρης στοίχιση μόνο στα μεγάλα κείμενα και μόνο σε πλατιά στήλη: στις στενές στήλες ανοίγουν κενά ανάμεσα στις λέξεις --- */
+@media (min-width:800px){
+.prose>p,.prose>ul>li,.prose>ol>li,.prose .ans p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2}
+}
+main p,main li{text-wrap:pretty}
 
 .zoo{display:block;width:100%;height:auto;max-width:230px;margin-inline:auto;color:var(--ink)}
 .zoo .o{fill:var(--sheet);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}

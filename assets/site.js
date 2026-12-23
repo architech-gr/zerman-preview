@@ -125,3 +125,27 @@
     location.href = href;
   });
 })();
+
+/* Πλήρης στοίχιση χωρίς άνισα κενά: για κάθε παράγραφο δοκιμάζονται ανεπαίσθητες μεταβολές στο διάστιχο των γραμμάτων
+   και κρατιέται αυτή με το μικρότερο μέγιστο κενό. Αν καμία δεν αρκεί, η παράγραφος μένει με αριστερή στοίχιση. */
+(function(){
+  var sel=".prose>p,.prose>ul>li,.prose>ol>li,.prose .ans p",LIMIT=.5,steps=[0,-.004,.004,-.008,.008,-.012,.012,.016];
+  function worst(p,fs){
+    var w=document.createTreeWalker(p,4),n,r=document.createRange(),m=0,i,b;
+    while(n=w.nextNode())for(i=n.data.indexOf(" ");i>-1;i=n.data.indexOf(" ",i+1)){r.setStart(n,i);r.setEnd(n,i+1);b=r.getBoundingClientRect();if(b.width>m)m=b.width}
+    return m/fs;
+  }
+  function fit(p){
+    p.style.letterSpacing="";p.style.textAlign="";p.style.hyphens="";
+    var cs=getComputedStyle(p);if(cs.textAlign!=="justify"||!p.offsetWidth)return;
+    var fs=parseFloat(cs.fontSize),best=9,at=0,i,g;
+    for(i=0;i<steps.length;i++){p.style.letterSpacing=steps[i]?steps[i]+"em":"";g=worst(p,fs);if(g<best-.01){best=g;at=steps[i]}if(best<.36)break}
+    p.style.letterSpacing=at?at+"em":"";
+    if(best>LIMIT){p.style.letterSpacing="";p.style.textAlign="left";p.style.hyphens="manual"}
+  }
+  function run(){document.querySelectorAll(sel).forEach(fit)}
+  var t,W=innerWidth;
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);
+  addEventListener("resize",function(){if(innerWidth===W)return;W=innerWidth;clearTimeout(t);t=setTimeout(run,200)});
+  document.addEventListener("toggle",function(e){if(e.target.querySelectorAll)e.target.querySelectorAll(".ans p").forEach(fit)},true);
+})();
