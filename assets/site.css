@@ -307,9 +307,11 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .team article h3{text-align:center}
 .team,.team article{min-width:0}
 
-/* --- λογότυπα πελατών: πάντα σε λευκό πλακίδιο, γιατί τα γράμματά τους είναι σκούρα --- */
+/* --- λογότυπα πελατών: μία σειρά, ίδιο πλαίσιο, μονόχρωμα στο χρώμα του site --- */
 .aud{padding-bottom:0}.clients{padding-block:clamp(2.5rem,5vw,4rem)}
-.logos{list-style:none;display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
-.logos li{flex:0 1 calc(25% - .75rem);min-width:200px;height:132px;background:#fff;border:1px solid var(--line);border-radius:var(--r);display:grid;place-items:center;padding:.4rem 1rem;color:#1E1A1C;text-align:center;font-weight:700}
-.logos img{max-width:100%;width:auto;height:auto;object-fit:contain}
-@media (max-width:520px){.logos{gap:.7rem}.logos li{flex-basis:calc(50% - .35rem);min-width:0;height:104px;padding:.4rem .6rem}.logos img{max-height:84px!important}}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(7,128px);justify-content:space-between;align-items:center;gap:1.5rem 1rem;border-block:1px solid var(--line);padding:1.8rem 0}
+.logos li{display:grid;place-items:center;height:58px}.logos span{display:block;overflow:hidden}
+.logos img{display:block;max-width:none;filter:url(#mono)}
+.mono-c{flood-color:#682F35}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mono-c{flood-color:#F09CA1}}:root[data-theme="dark"] .mono-c{flood-color:#F09CA1}
+@media (max-width:1080px){.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem 2.2rem}.logos li{width:128px}}
