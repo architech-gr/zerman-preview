@@ -315,3 +315,15 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .mono-c{flood-color:#682F35}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mono-c{flood-color:#F09CA1}}:root[data-theme="dark"] .mono-c{flood-color:#F09CA1}
 @media (max-width:1080px){.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem 2.2rem}.logos li{width:128px}}
+
+/* --- κεφαλίδα σε κινητό: το λογότυπο κρατά πάντα τις αναλογίες του, τα κουμπιά το σχήμα τους --- */
+.brand img{max-width:100%;object-fit:contain;object-position:left center}
+.icon-btn,.head-call{flex:none}
+@media (max-width:520px){
+.site-head .wrap{gap:.5rem}
+.brand{flex:1 1 0}
+.head-call{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.site-head .theme-btn{display:none}
+.site-head:has(.menu-btn[aria-expanded="true"]) .theme-btn{display:inline-grid}
+.site-head:has(.menu-btn[aria-expanded="true"]) .search-btn{display:none}
+}
