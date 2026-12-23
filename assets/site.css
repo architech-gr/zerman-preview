@@ -289,6 +289,13 @@ dialog.search::backdrop{background:rgba(20,16,18,.55)}
 }
 main p,main li{text-wrap:pretty}
 
+/* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν με χρώμα και, μέσα σε κείμενο, με έντονη γραφή --- */
+a,a:hover,.panel li a,.panel li a:hover,.toc li a:hover,.site-foot a,.site-foot a:hover{text-decoration:none}
+main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
+.crumbs a,.meta a,.eyebrow a{font-weight:500!important;color:var(--accent-text)}
+.panel li a:hover,.prose a:hover,.site-foot a:hover,main p a:not(.btn):hover{color:var(--accent)}
+.aud-grid li a::after{display:inline-block;white-space:pre;transition:transform .15s}.aud-grid li a:hover::after{transform:translateX(4px)}
+
 .zoo{display:block;width:100%;height:auto;max-width:230px;margin-inline:auto;color:var(--ink)}
 .zoo .o{fill:var(--sheet);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .zoo .ol{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
