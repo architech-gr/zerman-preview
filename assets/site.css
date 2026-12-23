@@ -285,10 +285,8 @@ dialog.search::backdrop{background:rgba(20,16,18,.55)}
 
 @media print{.site-head,.site-foot,.side,.progress,.btn,.finder{display:none!important}body{background:#fff;color:#000}.prose{max-width:none}}
 
-/* --- πλήρης στοίχιση μόνο στα μεγάλα κείμενα και μόνο σε πλατιά στήλη: στις στενές στήλες ανοίγουν κενά ανάμεσα στις λέξεις --- */
-@media (min-width:800px){
-.prose>p,.prose>ul>li,.prose>ol>li,.prose .ans p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:5 2 2}
-}
+/* --- πλήρης στοίχιση: οι αλλαγές γραμμής υπολογίζονται στο site.js ώστε τα κενά να μένουν ομοιόμορφα --- */
+wbr.jb{white-space:normal}i.jh{font-style:normal}i.jh::after{content:"-"}
 main p,main li{text-wrap:pretty}
 
 /* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν με χρώμα και, μέσα σε κείμενο, με έντονη γραφή --- */
