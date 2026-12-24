@@ -72,7 +72,7 @@ ul,ol{margin:0;padding:0}
 .art .pin{fill:var(--sheet)}
 .art .tagc{fill:var(--sheet);stroke:var(--accent);stroke-width:1.5}
 .art .chk{stroke:var(--on-accent);stroke-width:4}
-.art .rd2{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.art .lens{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+.art .rd2{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.art .lens{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .art text{font:500 8.5px var(--mono);letter-spacing:.04em;fill:currentColor;opacity:.72}
 .art text.rt{fill:var(--accent-text);opacity:1}
 .art text.inv{fill:var(--on-accent);opacity:1}
