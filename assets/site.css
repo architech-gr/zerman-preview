@@ -330,3 +330,49 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 
 .hero-copy h1{font-size:clamp(1.75rem,1.2rem + 1.7vw,2.5rem);line-height:1.2}
 .nav>li>a{white-space:nowrap}
+
+/* Σχήματα της σελίδας «Έρευνα»: ίδια γραμμή με τα γραφικά του site, στα χρώματα του κάθε θέματος */
+.fig-r{margin:1rem 0;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1rem,3vw,1.75rem);display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+.layout>*,.prose{min-width:0}.fig-r>*{min-width:0;max-width:100%}
+.fig-r figcaption{border-top:1px solid var(--line);padding-top:.8rem;color:var(--muted);font-size:1rem;line-height:1.45}
+.dg{display:block;width:100%;height:auto;margin:0 auto;color:var(--ink)}
+.dg .d,.dg .p{stroke-width:1.7;stroke:currentColor;fill:var(--paper)}
+.dg .p{stroke:var(--accent);stroke-width:2.1;fill:color-mix(in srgb,var(--accent) 12%,var(--sheet))}
+.dg .a{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.7}.dg .a.r{stroke:var(--accent);stroke-width:2;opacity:1}
+.dg .ah{fill:currentColor;opacity:.85}.dg .a.r+.ah{fill:var(--accent);opacity:1}
+.dg text{font:400 15px var(--display);fill:currentColor}.dg text.b{font-weight:700}
+.dg .g{stroke:var(--line);stroke-width:1}.chart .dg text{font-size:12px;fill:var(--muted)}.chart .dg text.b{font-size:13px;fill:var(--ink)}
+.dg .pt{fill:var(--accent);stroke:var(--sheet);stroke-width:1}.dg .sel{fill:var(--ink)}.dg .ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.leg{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;font-size:1rem}.leg span{display:flex;align-items:center;gap:.5rem}
+.leg i{width:10px;height:10px;border-radius:50%;background:var(--accent)}.leg .k2{background:var(--ink);outline:1.5px solid var(--ink);outline-offset:3px;margin:0 4px}
+.flow3{display:flex;align-items:center;justify-content:center}
+.flow3 .n{display:grid;place-items:center;text-align:center;border:1.7px solid var(--ink);background:var(--paper)}
+.flow3 .d{width:132px;aspect-ratio:1;border-radius:50%}.flow3 .p{padding:1.2rem 1.6rem;border:2px solid var(--accent);border-radius:10px;font-weight:700;background:color-mix(in srgb,var(--accent) 12%,var(--sheet));white-space:nowrap}
+.flow3 i{position:relative;flex:0 1 70px;min-width:26px;height:1.5px;margin:0 8px;background:var(--muted)}
+.flow3 i::after{content:"";position:absolute;right:-1px;top:-4.2px;border:5px solid transparent;border-left:9px solid var(--muted);border-right:0}
+.scale{display:flex;flex-direction:column;gap:.6rem}.scale small{color:var(--muted);font-size:.95rem}
+.prose .ecl{list-style:none;padding:0;gap:5px}.ecl li{display:flex;align-items:center;gap:.6rem;font-size:.98rem;line-height:1.3}
+.ecl b{flex:0 0 1.7rem}.ecl span{flex:0 1 calc(var(--w)*.74);min-width:max-content;padding:.28rem .6rem;border-radius:4px;background:color-mix(in srgb,var(--accent) var(--k),var(--sheet));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line))}
+.ecl .on span{border:2px solid var(--accent);font-weight:700}.ecl em{font-style:normal;font-weight:700;color:var(--accent-text);white-space:nowrap}
+.prose .dt{width:100%;font-size:.98rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.prose .dt th,.prose .dt td{border:0;border-bottom:1px solid var(--line);padding:.42rem .7rem .42rem 0;text-align:right;white-space:nowrap}
+.prose .dt th:first-child{text-align:left;font-weight:400;white-space:normal}.prose .dt thead th,.prose .dt thead th:first-child{font-weight:700;color:var(--muted);vertical-align:bottom;white-space:normal}
+.prose .dt .sum th,.prose .dt .sum td{font-weight:700}
+.dt caption{text-align:left;font-weight:700;padding-bottom:.4rem;color:var(--accent-text)}
+.mats{max-height:30rem;overflow:auto;display:flex;flex-direction:column;gap:1.6rem;padding-right:.6rem;scrollbar-width:thin}.mats .scroll{flex:none}.mats .note{margin-top:-1.1rem;color:var(--muted);font-size:.95rem}
+.prose .lay{list-style:none;padding:0;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.lay li{display:flex;gap:1rem;align-items:center;min-height:2.9rem;padding:.5rem .9rem;border-left:12px solid var(--line);line-height:1.35}
+.lay li+li{border-top:1px solid var(--line)}.lay b{flex:0 0 5.2rem;color:var(--muted)}
+.lay .x{border-left-color:var(--ink)}.lay .h{border-left-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--sheet))}.lay .z{border-left-color:color-mix(in srgb,var(--accent) 50%,var(--sheet));background:color-mix(in srgb,var(--accent) 5%,var(--sheet))}
+.code{border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden;min-width:0}
+.code .cn{padding:.4rem .9rem;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+.code pre{margin:0;padding:.8rem .9rem;overflow:auto;font:500 .82rem/1.55 var(--mono);font-variant-ligatures:none;scrollbar-width:thin}
+.code code{font:inherit}.num{counter-reset:n}.num code>span::before{counter-increment:n;content:counter(n);display:inline-block;width:1.6rem;margin-right:.9rem;text-align:right;color:var(--muted);opacity:.75}
+.cols code{display:block;columns:3 9rem;white-space:normal}.cols code>span{display:block;white-space:pre}
+.seg+.seg{border-top:1px solid var(--line)}.seg .sl{padding:.6rem .9rem 0;font-weight:700;font-size:.98rem;line-height:1.35}
+.seg.long pre{max-height:17rem}
+@media (max-width:620px){
+.flow3{flex-direction:column}.flow3 i{flex:none;width:1.5px;min-width:0;height:30px;margin:6px 0}.flow3 i::after{right:auto;left:-4.2px;top:auto;bottom:-1px;border:5px solid transparent;border-top:9px solid var(--muted);border-bottom:0}
+.ecl li{flex-wrap:nowrap;font-size:.9rem;gap:.4rem}.ecl b{flex-basis:1.4rem}.ecl em{font-size:.85rem}}
+@media print{.mats,.seg.long pre{max-height:none}}
+@media (max-width:620px){.chart .dg text,.chart .dg text.b{font-size:15px}.fig-r:not(.chart) .dg text{font-size:16px}}
