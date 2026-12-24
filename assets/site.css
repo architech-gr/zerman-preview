@@ -88,7 +88,7 @@ ul,ol{margin:0;padding:0}
 .site-head{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .site-head .wrap{display:flex;align-items:center;gap:1rem;min-height:68px}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);margin-right:auto;min-width:0}
-.brand img{height:38px;width:auto;display:block}
+.brand img{height:40px;width:auto;display:block}
 .brand .logo-dark{display:none}
 :root[data-theme="dark"] .brand .logo-light{display:none}
 :root[data-theme="dark"] .brand .logo-dark{display:block}
@@ -184,7 +184,7 @@ a.card:hover{border-color:var(--ink);box-shadow:var(--shadow)}
 .crumbs li+li::before{content:"/";margin-right:.4rem;opacity:.5}
 .crumbs a{color:inherit}
 .crumbs li[aria-current="page"]{max-width:36ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.page-head h1{font-size:clamp(1.9rem,1.3rem + 2.2vw,2.9rem)}
+.page-head h1{font-size:clamp(1.75rem,1.3rem + 1.5vw,2.4rem)}
 
 /* --- κείμενο --- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
@@ -309,12 +309,12 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 
 /* --- λογότυπα πελατών: μία σειρά, ίδιο πλαίσιο, μονόχρωμα στο χρώμα του site --- */
 .aud{padding-bottom:0}.clients{padding-block:clamp(2.5rem,5vw,4rem)}
-.logos{list-style:none;display:grid;grid-template-columns:repeat(7,128px);justify-content:space-between;align-items:center;gap:1.5rem 1rem;border-block:1px solid var(--line);padding:1.8rem 0}
+.logos{list-style:none;display:grid;grid-template-columns:repeat(8,128px);justify-content:space-between;align-items:center;gap:1.5rem 1rem;border-block:1px solid var(--line);padding:1.8rem 0}
 .logos li{display:grid;place-items:center;height:58px}.logos span{display:block;overflow:hidden}
 .logos img{display:block;max-width:none;filter:url(#mono)}
 .mono-c{flood-color:#682F35}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mono-c{flood-color:#F09CA1}}:root[data-theme="dark"] .mono-c{flood-color:#F09CA1}
-@media (max-width:1080px){.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:1.8rem 2.2rem}.logos li{width:128px}}
+@media (max-width:1180px){.logos{grid-template-columns:repeat(4,128px);justify-content:space-around;row-gap:1.8rem}}@media (max-width:640px){.logos{grid-template-columns:repeat(2,128px)}}
 
 /* --- κεφαλίδα σε κινητό: το λογότυπο κρατά πάντα τις αναλογίες του, τα κουμπιά το σχήμα τους --- */
 .brand img{max-width:100%;object-fit:contain;object-position:left center}
@@ -327,3 +327,5 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .site-head:has(.menu-btn[aria-expanded="true"]) .theme-btn{display:inline-grid}
 .site-head:has(.menu-btn[aria-expanded="true"]) .search-btn{display:none}
 }
+
+.hero-copy h1{font-size:clamp(1.75rem,1.2rem + 1.7vw,2.5rem);line-height:1.2}
