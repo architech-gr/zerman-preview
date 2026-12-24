@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var root = document.documentElement;
+  var en = root.lang === 'en', L = function (g, e) { return en ? e : g; };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
 
@@ -47,7 +48,7 @@
       var weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(o.weekday) > -1;
       var open = weekday && mins >= 480 && mins < 1170;
       st.classList.add(open ? 'open' : 'closed');
-      $('span', st).textContent = open ? 'Ανοιχτά τώρα · έως 19:30' : 'Κλειστά τώρα · Δευτέρα–Παρασκευή 8:00–19:30';
+      $('span', st).textContent = open ? L('Ανοιχτά τώρα · έως 19:30', 'Open now · until 19:30') : L('Κλειστά τώρα · Δευτέρα–Παρασκευή 8:00–19:30', 'Closed now · Monday–Friday 8:00–19:30 (Greek time)');
     } catch (e) {}
   }
 
@@ -59,14 +60,14 @@
     var render = function () {
       var q = norm(input.value.trim()).split(/\s+/).filter(Boolean);
       list.innerHTML = '';
-      if (!q.length) { empty.hidden = false; empty.textContent = 'Γράψτε τι ψάχνετε, π.χ. «ταυτότητα κτιρίου» ή «προ του 1955».'; return; }
+      if (!q.length) { empty.hidden = false; empty.textContent = L('Γράψτε τι ψάχνετε, π.χ. «ταυτότητα κτιρίου» ή «προ του 1955».', 'Type what you are looking for, e.g. “building identity” or “appeal”.'); return; }
       var hits = window.ZERMAN_INDEX.map(function (d) {
         var hay = norm(d.t + ' ' + d.x), title = norm(d.t), score = 0;
         for (var i = 0; i < q.length; i++) { if (hay.indexOf(q[i]) < 0) return null; score += title.indexOf(q[i]) > -1 ? 3 : 1; }
         return { d: d, s: score };
       }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 12);
       empty.hidden = hits.length > 0;
-      if (!hits.length) empty.textContent = 'Δεν βρέθηκε σελίδα με αυτούς τους όρους.';
+      if (!hits.length) empty.textContent = L('Δεν βρέθηκε σελίδα με αυτούς τους όρους.', 'No page was found with these terms.');
       hits.forEach(function (h) {
         var li = document.createElement('li'), a = document.createElement('a'), sm = document.createElement('small');
         a.href = (dlg.getAttribute('data-base') || '') + h.d.u; a.textContent = h.d.t; sm.textContent = h.d.x.slice(0, 130) + '…';
@@ -106,7 +107,7 @@
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
       var txt = b.getAttribute('data-copy'), old = b.textContent;
-      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = 'Αντιγράφηκε'; }, function () { b.textContent = txt; });
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { b.textContent = L('Αντιγράφηκε', 'Copied'); }, function () { b.textContent = txt; });
       setTimeout(function () { b.textContent = old; }, 2500);
     });
   });
@@ -116,12 +117,12 @@
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (id) { return (document.getElementById(id).value || '').trim(); };
-    var body = v('cf-message') + '\n\n' + v('cf-name') + (v('cf-phone') ? '\nΤηλ.: ' + v('cf-phone') : '');
+    var body = v('cf-message') + '\n\n' + v('cf-name') + (v('cf-phone') ? L('\nΤηλ.: ', '\nTel.: ') + v('cf-phone') : '');
     var to = f.getAttribute('data-to'), tel = f.getAttribute('data-tel');
-    if (!to) { var o2 = $('#cf-out'); o2.hidden = false; o2.textContent = 'Καλέστε μας στο ' + tel + '.'; return; }
-    var href = 'mailto:' + to + '?subject=' + encodeURIComponent(v('cf-topic') || 'Επικοινωνία από το zerman.gr') + '&body=' + encodeURIComponent(body);
+    if (!to) { var o2 = $('#cf-out'); o2.hidden = false; o2.textContent = L('Καλέστε μας στο ', 'Call us on ') + tel + '.'; return; }
+    var href = 'mailto:' + to + '?subject=' + encodeURIComponent(v('cf-topic') || L('Επικοινωνία από το zerman.gr', 'Enquiry from zerman.gr')) + '&body=' + encodeURIComponent(body);
     var out = $('#cf-out'); out.hidden = false;
-    out.innerHTML = 'Ανοίγει το πρόγραμμα email σας με έτοιμο το μήνυμα. Αν δεν ανοίξει, στείλτε το στο <a href="' + href + '">' + to + '</a> ή καλέστε στο ' + tel + '.';
+    out.innerHTML = L('Ανοίγει το πρόγραμμα email σας με έτοιμο το μήνυμα. Αν δεν ανοίξει, στείλτε το στο ', 'Your email program opens with the message ready. If it does not, send it to ') + '<a href="' + href + '">' + to + '</a>' + L(' ή καλέστε στο ', ' or call ') + tel + '.';
     location.href = href;
   });
 })();
@@ -133,7 +134,13 @@
   var SEL="main p,main blockquote,main dd,.prose li",SKIP=".team article:not(.lead-eng),.eyebrow,.crumbs,.meta,.filters,.figures,.site-foot,.site-head,.search,form,.btn,.logos,table",
       LS=.014,EN={experience:[2,4,6],communication:[3,5,7],maximum:[4],knowledge:[5],engineering:[2,5,8],together:[2,4]},V="αεηιουωάέήίόύώϊϋΐΰ",
       ON=" βγ βδ βλ βρ γδ γκ γλ γν γρ δρ θλ θν θρ κβ κλ κν κρ κτ μν μπ ντ πλ πν πρ πτ σβ σγ σθ σκ σλ σμ σν σπ στ σφ σχ τζ τμ τρ τσ φθ φκ φλ φρ φτ χθ χλ χν χρ χτ ";
-  function syl(w){ /* θέσεις συλλαβισμού σε ελληνική λέξη */
+  var HY=null;
+  function hyph(w){ /* αγγλικές σελίδες: έτοιμος κατάλογος λέξεων (hyph-en.js) */
+    if(!HY){HY={};String(window.HYPH_EN||"").split(" ").forEach(function(x){HY[x.replace(/-/g,"")]=x})}
+    var x=HY[w.toLowerCase()],o=[],i,n=0;if(!x)return o;for(i=0;i<x.length;i++)if(x[i]==="-")o.push(n);else n++;return o;
+  }
+  function syl(w){ /* θέσεις συλλαβισμού */
+    if(window.HYPH_EN&&/^[A-Za-z]+$/.test(w))return /^[A-Za-z][a-z]+$/.test(w)&&!/^zerman$/i.test(w)?hyph(w):[];
     var o=[],i,j,l=w.length;if(EN[w.toLowerCase()])return EN[w.toLowerCase()];if(l<6||!/^[Α-ΩΆ-Ώα-ωά-ώϊϋΐΰ][α-ωά-ώϊϋΐΰ]+$/.test(w))return o;
     w=w.toLowerCase();
     for(i=0;i<l;i++){if(V.indexOf(w[i])<0)continue;for(j=i+1;j<l&&V.indexOf(w[j])<0;)j++;
@@ -185,7 +192,7 @@
         cost+=C[i];if(cost<C[j]){C[j]=cost;P[j]=i;L[j]=ls;G[j]=gp}
       }}
     if(P[N-1]<0){undo(p);return}
-    var mx=0;for(j=N-1;j>0;j=P[j])mx=Math.max(mx,G[j]);if(mx>.6){undo(p);return}
+    var mx=0;for(j=N-1;j>0;j=P[j])mx=Math.max(mx,G[j]);if(mx>.6){undo(p);p._j=1;p.style.textAlign="left";return} /* πολύ σύντομο ή στενό κείμενο: καλύτερα αριστερά παρά με κενά */
     var lines=[];for(j=N-1;j>0;j=P[j])lines.unshift({a:B[P[j]].s,b:B[j].s,h:B[j].h,ls:L[j],end:B[j].end});
     /* εφαρμογή */
     var off=0;nodes.forEach(function(n){
