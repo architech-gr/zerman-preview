@@ -392,7 +392,7 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .run .mv-march7{animation:mv-march7 1.4s linear infinite}
 .run .mv-stamp{animation-name:mv-stamp;animation-duration:6s}
 .run .mv-send{animation-name:mv-send;animation-duration:3.2s}
-.run .mv-scan{animation-name:mv-scan;animation-duration:7s}
+.run .mv-lens{animation-name:mv-lens;animation-duration:7s}.run .mv-lens-in{animation-name:mv-lens-in;animation-duration:7s}
 .run .mv-blink{animation-name:mv-blink;animation-duration:3.6s}
 .run .mv-fade{animation-name:mv-fade;animation-duration:3.6s}
 @keyframes mv-press{0%,100%{transform:none}50%{transform:translateY(4px)}}
@@ -408,7 +408,9 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 @keyframes mv-march7{to{stroke-dashoffset:-7px}}
 @keyframes mv-stamp{0%{transform:scale(1.35);opacity:0}7%{transform:scale(.95);opacity:1}11%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 @keyframes mv-send{0%,100%{transform:translate(-5px,7px)}50%{transform:none}}
-@keyframes mv-scan{0%,100%{transform:none}30%{transform:translate(-9px,-12px)}65%{transform:translate(8px,7px)}}
+/* το περιεχόμενο κινείται αντίθετα, επί 1,7 (μεγέθυνση), ώστε να αντιστοιχεί στο σημείο πίσω από τον φακό */
+@keyframes mv-lens{0%,100%{transform:translateY(-34px)}50%{transform:translateY(16px)}}
+@keyframes mv-lens-in{0%,100%{transform:translateY(57.8px)}50%{transform:translateY(-27.2px)}}
 @keyframes mv-blink{0%,40%,100%{opacity:1}20%{opacity:.25}}
 @keyframes mv-fade{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.run .mv{animation:none!important}}
