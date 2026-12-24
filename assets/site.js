@@ -167,7 +167,7 @@
       if(/^[ \n\t\r]/.test(t)){B.push({t:q,s:q+t.length,h:0,g:g});g++;continue}
       var wr=/[Α-ΩΆ-Ώα-ωά-ώϊϋΐΰA-Za-z]+/g,v,cuts={};
       if(!/[@.:]\S/.test(t))while(v=wr.exec(t)){(v[0].length===t.length||/^[^\wΑ-Ωα-ω]*$/.test(t.replace(v[0],""))?syl(v[0]):[]).forEach(function(k){cuts[v.index+k]=k<3?2:1})}
-      for(j=2;j<t.length-1;j++)if(/[-–\/]/.test(t[j-1])&&/[^\W\d]|[Α-ώ]/.test(t[j])&&/[Α-ώA-Za-z]/.test(t[j-2]))cuts[j]=0;
+      for(j=2;j<t.length-1;j++)if(/[-–\/]/.test(t[j-1])&&/[^\W\d]|[Α-ώ]/.test(t[j])&&/[Α-ώA-Za-z]/.test(t[j-2])&&/[Α-ώA-Za-z]/.test(t[j+1]||""))cuts[j]=0;
       Object.keys(cuts).map(Number).sort(function(a,b){return a-b}).forEach(function(k){B.push({t:q+k,s:q+k,h:cuts[k],g:g})});
     }
     B.push({t:e,s:e,h:0,g:g,end:1});
