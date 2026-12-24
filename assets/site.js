@@ -208,3 +208,10 @@
   document.addEventListener("toggle",function(e){if(e.target.querySelectorAll)run(e.target)},true);
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".filters"))setTimeout(run,0,null)});
 })();
+
+/* Κίνηση των γραφικών μόνο όσο φαίνονται στην οθόνη */
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("run",e.isIntersecting)})},{threshold:.2});
+  document.querySelectorAll("svg.art").forEach(function(s){if(s.querySelector(".mv"))io.observe(s)});
+})();

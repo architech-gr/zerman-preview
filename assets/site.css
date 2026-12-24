@@ -376,3 +376,39 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .ecl li{flex-wrap:nowrap;font-size:.9rem;gap:.4rem}.ecl b{flex-basis:1.4rem}.ecl em{font-size:.85rem}}
 @media print{.mats,.seg.long pre{max-height:none}}
 @media (max-width:620px){.chart .dg text,.chart .dg text.b{font-size:15px}.fig-r:not(.chart) .dg text{font-size:16px}}
+
+/* Ήπια κίνηση στα γραφικά: μόνο όσο φαίνονται (.run από το site.js), μόνο χωρίς «μείωση κίνησης» */
+.run .mv{animation:0s ease-in-out var(--d,0s) infinite both}
+.run .mv-press{animation-name:mv-press;animation-duration:3.2s}
+.run .mv-sag{animation-name:mv-sag;animation-duration:3.2s}
+.run .mv-draw{stroke-dasharray:1 1.1;animation-name:mv-draw;animation-duration:6s}
+.run .mv-pop{animation-name:mv-pop;animation-duration:6s}
+.run .mv-cable{animation-name:mv-cable;animation-duration:6s}
+.run .mv-hoist{animation-name:mv-hoist;animation-duration:6s}
+.run .mv-rays{animation-name:mv-rays;animation-duration:3.6s}
+.run .mv-left{animation-name:mv-left;animation-duration:3.6s}
+.run .mv-right{animation-name:mv-right;animation-duration:3.6s}
+.run .mv-march{animation:mv-march 1.6s linear infinite}
+.run .mv-march7{animation:mv-march7 1.4s linear infinite}
+.run .mv-stamp{animation-name:mv-stamp;animation-duration:6s}
+.run .mv-send{animation-name:mv-send;animation-duration:3.2s}
+.run .mv-scan{animation-name:mv-scan;animation-duration:7s}
+.run .mv-blink{animation-name:mv-blink;animation-duration:3.6s}
+.run .mv-fade{animation-name:mv-fade;animation-duration:3.6s}
+@keyframes mv-press{0%,100%{transform:none}50%{transform:translateY(4px)}}
+@keyframes mv-sag{0%,100%{transform:none}50%{transform:scaleY(1.14)}}
+@keyframes mv-draw{0%{stroke-dashoffset:1.05}28%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mv-pop{0%{transform:scale(0)}8%{transform:scale(1.5)}13%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes mv-cable{0%,12%,88%,100%{transform:none}45%,58%{transform:scaleY(.4)}}
+@keyframes mv-hoist{0%,12%,88%,100%{transform:none}45%,58%{transform:translateY(-20.4px)}}
+@keyframes mv-rays{0%,100%{transform:none;opacity:1}50%{transform:scale(1.12);opacity:.45}}
+@keyframes mv-left{0%,100%{transform:none}50%{transform:translateX(-5px)}}
+@keyframes mv-right{0%,100%{transform:none}50%{transform:translateX(5px)}}
+@keyframes mv-march{to{stroke-dashoffset:-12px}}
+@keyframes mv-march7{to{stroke-dashoffset:-7px}}
+@keyframes mv-stamp{0%{transform:scale(1.35);opacity:0}7%{transform:scale(.95);opacity:1}11%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@keyframes mv-send{0%,100%{transform:translate(-5px,7px)}50%{transform:none}}
+@keyframes mv-scan{0%,100%{transform:none}30%{transform:translate(-9px,-12px)}65%{transform:translate(8px,7px)}}
+@keyframes mv-blink{0%,40%,100%{opacity:1}20%{opacity:.25}}
+@keyframes mv-fade{0%,100%{opacity:1}50%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.run .mv{animation:none!important}}
