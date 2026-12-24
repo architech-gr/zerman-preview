@@ -131,7 +131,7 @@
    όπως κάνει ο browser), με ελληνικό συλλαβισμό και ανεπαίσθητη προσαρμογή στο διάστιχο των γραμμάτων.
    Το κείμενο δεν αλλάζει: η παύλα συλλαβισμού είναι μόνο οπτική και δεν αντιγράφεται. */
 (function(){
-  var SEL="main p,main blockquote,main dd,.prose li",SKIP=".team article:not(.lead-eng),.eyebrow,.crumbs,.meta,.filters,.figures,.site-foot,.site-head,.search,form,.btn,.logos,table",
+  var SEL="main p,main blockquote,main dd,.prose li",SKIP=".team article:not(.lead-eng),.eyebrow,.crumbs,.meta,.filters,.figures,.site-foot,.site-head,.search,form,.btn,.adr,.logos,table",
       LS=.014,EN={experience:[2,4,6],communication:[3,5,7],maximum:[4],knowledge:[5],engineering:[2,5,8],together:[2,4]},V="αεηιουωάέήίόύώϊϋΐΰ",
       ON=" βγ βδ βλ βρ γδ γκ γλ γν γρ δρ θλ θν θρ κβ κλ κν κρ κτ μν μπ ντ πλ πν πρ πτ σβ σγ σθ σκ σλ σμ σν σπ στ σφ σχ τζ τμ τρ τσ φθ φκ φλ φρ φτ χθ χλ χν χρ χτ ";
   var HY=null;
