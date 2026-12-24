@@ -312,8 +312,11 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .logos{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1.8rem 1rem;border-block:1px solid var(--line);padding:1.8rem 0}
 .logos li{display:grid;place-items:center;height:58px}.logos span{display:block;overflow:hidden}
 .logos img{display:block;max-width:none;filter:url(#mono)}
-.mono-c{flood-color:#682F35}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mono-c{flood-color:#F09CA1}}:root[data-theme="dark"] .mono-c{flood-color:#F09CA1}
+.logos li:hover img{filter:url(#mono-h)}
+/* Λογότυπα πελατών: στο χρώμα του κειμένου του site, κόκκινα όταν περνά ο δείκτης από πάνω */
+.mono-c{flood-color:#1E1A1C}.mono-h{flood-color:#CB555D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mono-c{flood-color:#F0EBE8}:root:not([data-theme="light"]) .mono-h{flood-color:#F09CA1}}
+:root[data-theme="dark"] .mono-c{flood-color:#F0EBE8}:root[data-theme="dark"] .mono-h{flood-color:#F09CA1}
 @media (max-width:1180px){.logos{flex-wrap:wrap;justify-content:center;column-gap:clamp(2rem,6vw,4.5rem)}}
 
 /* --- κεφαλίδα σε κινητό: το λογότυπο κρατά πάντα τις αναλογίες του, τα κουμπιά το σχήμα τους --- */
