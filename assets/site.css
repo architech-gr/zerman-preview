@@ -62,7 +62,9 @@ ul,ol{margin:0;padding:0}
 .art .t{stroke:currentColor;stroke-width:.9;opacity:.5}
 .art .r{stroke:var(--accent);stroke-width:2.1}
 .art .rd{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:7 5}
-.art .rdim{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.art .ti{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.art .rb{fill:none;stroke:var(--accent);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.art .pe{fill:var(--sheet);fill-rule:evenodd;stroke:none}.art .scan{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;opacity:.6}
+.art .rdim{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}.art .ti{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.art .win{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:7 5;vector-effect:non-scaling-stroke}.art .cur{fill:currentColor;stroke:var(--sheet);stroke-width:1.2;stroke-linejoin:round;paint-order:stroke}
+@media (max-width:640px){.art .win{stroke-width:1.1;stroke-dasharray:4.6 3.3}}
+.art .rb{fill:none;stroke:var(--accent);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.art .pe{fill:var(--sheet);fill-rule:evenodd;stroke:none}.art .scan{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round;opacity:.6}
 .art .gd{stroke:currentColor;stroke-width:1.4;stroke-dasharray:3 4;opacity:.75}
 .art .frame{stroke:currentColor;stroke-width:1;opacity:.22}
 .art .p{fill:var(--sheet);stroke:none}
@@ -397,6 +399,7 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .run .mv-stamp{animation-name:mv-stamp;animation-duration:6s}
 .run .mv-send{animation-name:mv-send;animation-duration:3.2s}
 .run .mv-lens{animation-name:mv-lens;animation-duration:11.7s}.run .mv-lens-in{animation-name:mv-lens-in;animation-duration:11.7s}
+.run .mv-win{animation:mv-win 13s linear infinite both}.run .mv-cur{animation:mv-cur 13s linear infinite both}.run .mv-xr{animation:mv-xr 13s linear infinite both}
 .art .mv-scan{opacity:0}.run .mv-scan{animation:mv-scan 8s linear infinite both}.run .mv-find{animation:mv-find 8s linear infinite both}
 .run .mv-blink{animation-name:mv-blink;animation-duration:3.6s}
 .run .mv-fade{animation-name:mv-fade;animation-duration:3.6s}
@@ -416,6 +419,10 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 /* το περιεχόμενο κινείται αντίθετα, επί 1,7 (μεγέθυνση), ώστε να αντιστοιχεί στο σημείο πίσω από τον φακό */
 @keyframes mv-lens{0%,100%{transform:translateY(-21.5px)}50%{transform:translateY(3.5px)}}
 @keyframes mv-lens-in{0%,100%{transform:translateY(36.55px)}50%{transform:translateY(-5.95px)}}
+/* αρχική: το παράθυρο επιλογής ανοίγει με το ποντίκι (134 × 262), μετά εμφανίζεται η ανάλυση */
+@keyframes mv-win{0%,5%{transform:scale(0);opacity:1;animation-timing-function:cubic-bezier(.45,0,.2,1)}22%,91%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-cur{0%{transform:translate(-134px,-262px);opacity:0}3%{transform:translate(-134px,-262px);opacity:1}5%{transform:translate(-134px,-262px);opacity:1;animation-timing-function:cubic-bezier(.45,0,.2,1)}22%,91%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-xr{0%,22%{opacity:0}31%,91%{opacity:1}96%,100%{opacity:0}}
 @keyframes mv-scan{0%{transform:none;opacity:0}5%{transform:none;opacity:1}55%{transform:translateY(128px);opacity:1}61%,100%{transform:translateY(128px);opacity:0}}
 @keyframes mv-find{0%,43%{opacity:0}54%,92%{opacity:1}98%,100%{opacity:0}}
 @keyframes mv-blink{0%,40%,100%{opacity:1}20%{opacity:.25}}
