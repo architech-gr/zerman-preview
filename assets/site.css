@@ -197,6 +197,8 @@ a.card:hover{border-color:var(--ink);box-shadow:var(--shadow)}
 .prose h3{margin-top:.8rem}
 .prose ul,.prose ol{padding-left:1.25rem;display:flex;flex-direction:column;gap:.5rem}
 .prose li::marker{color:var(--accent-text)}
+/* σύνδεσμοι ο ένας κάτω από τον άλλον, ποτέ στη σειρά με τελείες */
+ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-direction:column;gap:.45rem}
 .prose table{border-collapse:collapse;font-size:.95rem}.prose td,.prose th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
 .prose .scroll{overflow-x:auto}
 .prose img{border-radius:10px;border:1px solid var(--line)}
