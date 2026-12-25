@@ -291,12 +291,9 @@ dialog.search::backdrop{background:rgba(20,16,18,.55)}
 wbr.jb{white-space:normal}i.jh{font-style:normal}i.jh::after{content:"-"}
 main p,main li{text-wrap:pretty}
 
-/* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν με κόκκινο χρώμα και βελάκι στο τέλος, σε κανονική γραφή (οδηγία 25.12.2026) --- */
+/* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν μόνο με το κόκκινο χρώμα, σε κανονική γραφή και χωρίς βελάκια (οδηγία 25.12.2026) --- */
 a,a:hover,.panel li a,.panel li a:hover,.toc li a:hover,.site-foot a,.site-foot a:hover{text-decoration:none}
 main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:400}
-:is(main p,.prose li,.ans,.panel:not(.toc) li,.site-foot li,.site-foot address) a:not(.btn):not(.big-tel)::after{content:"\00A0→";content:"\00A0→" / ""}
-.card .more::after,.finder a span:last-child::after{content:"\00A0→";content:"\00A0→" / ""}
-a[href^="tel:"]::after,a[href^="mailto:"]::after,.crumbs a::after,.meta a::after,.eyebrow a::after{content:none!important}
 .crumbs a,.meta a,.eyebrow a{font-weight:500!important;color:var(--accent-text)}
 .panel li a:hover,.prose a:hover,.site-foot a:hover,main p a:not(.btn):hover{color:var(--accent)}
 .head-call span,.big-tel,a[href^="tel:"]{white-space:nowrap}
