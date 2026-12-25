@@ -205,8 +205,7 @@ a.card:hover{border-color:var(--ink);box-shadow:var(--shadow)}
 .panel{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;display:flex;flex-direction:column;gap:.75rem}
 .panel h2,.panel h3{font-size:1.05rem}
 .panel ul{list-style:none;display:flex;flex-direction:column;gap:.45rem}
-.panel li a{color:var(--accent-text);font-weight:700;text-decoration:underline}.panel li a:hover{text-decoration-thickness:2px}
-.aud-grid li a::after{content:" →";white-space:nowrap}
+.panel li a{color:var(--accent-text);font-weight:400;text-decoration:underline}.panel li a:hover{text-decoration-thickness:2px}
 .toc li a{font-weight:400;text-decoration:none}.toc li a:hover{text-decoration:underline}
 .panel .big-tel{font:640 1.45rem var(--display);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
 .toc a{font-size:.95rem;line-height:1.35;display:block;padding:.15rem 0 .15rem .7rem;border-left:2px solid var(--line)}
@@ -292,12 +291,14 @@ dialog.search::backdrop{background:rgba(20,16,18,.55)}
 wbr.jb{white-space:normal}i.jh{font-style:normal}i.jh::after{content:"-"}
 main p,main li{text-wrap:pretty}
 
-/* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν με χρώμα και, μέσα σε κείμενο, με έντονη γραφή --- */
+/* --- σύνδεσμοι χωρίς υπογράμμιση (οδηγία 23.12.2026)· ξεχωρίζουν με κόκκινο χρώμα και βελάκι στο τέλος, σε κανονική γραφή (οδηγία 25.12.2026) --- */
 a,a:hover,.panel li a,.panel li a:hover,.toc li a:hover,.site-foot a,.site-foot a:hover{text-decoration:none}
-main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
+main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:400}
+:is(main p,.prose li,.ans,.panel:not(.toc) li,.site-foot li,.site-foot address) a:not(.btn):not(.big-tel)::after{content:"\00A0→";content:"\00A0→" / ""}
+.card .more::after,.finder a span:last-child::after{content:"\00A0→";content:"\00A0→" / ""}
+a[href^="tel:"]::after,a[href^="mailto:"]::after,.crumbs a::after,.meta a::after,.eyebrow a::after{content:none!important}
 .crumbs a,.meta a,.eyebrow a{font-weight:500!important;color:var(--accent-text)}
 .panel li a:hover,.prose a:hover,.site-foot a:hover,main p a:not(.btn):hover{color:var(--accent)}
-.aud-grid li a::after{display:inline-block;white-space:pre;transition:transform .15s}.aud-grid li a:hover::after{transform:translateX(4px)}
 .head-call span,.big-tel,a[href^="tel:"]{white-space:nowrap}
 .team{grid-template-columns:repeat(4,minmax(0,1fr))}.team article:not(.lead-eng){text-align:center}.team article h3{min-height:0}.team .eyebrow{font-size:.72rem;line-height:1.4}
 .team .zoo{max-width:200px}

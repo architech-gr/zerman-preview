@@ -164,7 +164,12 @@
     while(n=w.nextNode()){nodes.push(n);for(i=0;i<n.data.length;i++)map.push([n,i]);txt+=n.data}
     if(txt.trim().length<40)return;
     p._j=1;p.style.whiteSpace="nowrap";p.style.textAlign="left";p.style.hyphens="manual";
-    function X(k,right){r.setStart(map[k][0],map[k][1]);r.setEnd(map[k][0],map[k][1]+1);var b=r.getBoundingClientRect();return right?b.right:b.left}
+    /* το βελάκι των συνδέσμων (a::after) δεν είναι κείμενο: όταν η γραμμή τελειώνει στον σύνδεσμο, το πλάτος του προστίθεται */
+    var AW=0;if(p.querySelector("a")){var ar=document.createElement("span");ar.textContent="\u00A0\u2192";p.appendChild(ar);AW=ar.getBoundingClientRect().width;ar.remove()}
+    function arw(k){var n=map[k][0],a,c,t,x,last;if(!AW||map[k][1]!==n.data.length-1||!(a=n.parentNode.closest("a")))return 0;
+      if(a._ar===undefined){c=getComputedStyle(a,"::after").content;a._ar=c&&c!=="none"&&c!=="normal"?1:0}
+      if(!a._ar)return 0;t=document.createTreeWalker(a,4);while(x=t.nextNode())last=x;return last===n?AW:0}
+    function X(k,right){r.setStart(map[k][0],map[k][1]);r.setEnd(map[k][0],map[k][1]+1);var b=r.getBoundingClientRect();return right?b.right+arw(k):b.left}
     var a=txt.search(/\S/),e=txt.search(/\s*$/),x0=X(a),full=X(e-1,1)-x0;
     if(full<=W){undo(p);return}
     /* υποψήφιες αλλαγές: {t: τέλος γραμμής, s: αρχή επόμενης, h: με παύλα} */
