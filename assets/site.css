@@ -62,6 +62,7 @@ ul,ol{margin:0;padding:0}
 .art .t{stroke:currentColor;stroke-width:.9;opacity:.5}
 .art .r{stroke:var(--accent);stroke-width:2.1}
 .art .rd{stroke:var(--accent);stroke-width:1.6;stroke-dasharray:7 5}
+.art .rdim{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round}
 .art .gd{stroke:currentColor;stroke-width:1.4;stroke-dasharray:3 4;opacity:.75}
 .art .frame{stroke:currentColor;stroke-width:1;opacity:.22}
 .art .p{fill:var(--sheet);stroke:none}
@@ -396,6 +397,7 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 .run .mv-stamp{animation-name:mv-stamp;animation-duration:6s}
 .run .mv-send{animation-name:mv-send;animation-duration:3.2s}
 .run .mv-lens{animation-name:mv-lens;animation-duration:11.7s}.run .mv-lens-in{animation-name:mv-lens-in;animation-duration:11.7s}
+.run .mv-grow{animation-name:mv-grow;animation-duration:6s}.run .mv-rise{animation-name:mv-rise;animation-duration:6s}
 .run .mv-blink{animation-name:mv-blink;animation-duration:3.6s}
 .run .mv-fade{animation-name:mv-fade;animation-duration:3.6s}
 @keyframes mv-press{0%,100%{transform:none}50%{transform:translateY(4px)}}
@@ -414,6 +416,8 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:700}
 /* το περιεχόμενο κινείται αντίθετα, επί 1,7 (μεγέθυνση), ώστε να αντιστοιχεί στο σημείο πίσω από τον φακό */
 @keyframes mv-lens{0%,100%{transform:translateY(-21.5px)}50%{transform:translateY(3.5px)}}
 @keyframes mv-lens-in{0%,100%{transform:translateY(36.55px)}50%{transform:translateY(-5.95px)}}
+@keyframes mv-grow{0%,10%,90%,100%{transform:scaleY(.5)}45%,60%{transform:none}}
+@keyframes mv-rise{0%,10%,90%,100%{transform:translateY(55px)}45%,60%{transform:none}}
 @keyframes mv-blink{0%,40%,100%{opacity:1}20%{opacity:.25}}
 @keyframes mv-fade{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.run .mv{animation:none!important}}
