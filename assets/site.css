@@ -212,6 +212,17 @@ ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-
 .panel .big-tel{font:640 1.45rem var(--display);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
 .toc a{font-size:.95rem;line-height:1.35;display:block;padding:.15rem 0 .15rem .7rem;border-left:2px solid var(--line)}
 .toc a.on{border-color:var(--accent);color:var(--accent-text)}
+/* μενού ενότητας (Το γραφείο): ίδιο πλαίσιο με τα περιεχόμενα· η τρέχουσα σελίδα με μαύρα γράμματα */
+.secnav a.on{color:var(--ink);font-weight:600}
+@media (min-width:921px){.layout .team{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .team article:not(.lead-eng),.layout .team article:nth-child(5){grid-column:auto!important}
+.layout .team article:last-child:nth-child(even){grid-column:1/-1!important;justify-self:center;width:calc(50% - .55rem)}}
+/* σε κινητό και tablet το μενού της ενότητας ανεβαίνει πάνω από το κείμενο, σε μία γραμμή, και μένει κάτω από την κεφαλίδα όσο κυλά η σελίδα */
+@media (max-width:920px){.layout:has(.secnav) .side{display:contents}
+.layout:has(.secnav) .secnav{order:-1;position:sticky;top:calc(var(--head-h,70px) + .5rem);z-index:30;padding:.6rem 1rem;border-radius:12px;box-shadow:0 6px 18px -12px rgba(0,0,0,.45)}
+.layout:has(.secnav) .secnav h2{display:none}
+.layout:has(.secnav) .secnav ul{flex-direction:row;flex-wrap:wrap;gap:.2rem 1.3rem}
+.layout:has(.secnav) .secnav a{border-left:0;border-bottom:2px solid transparent;padding:.15rem 0}
+.layout:has(.secnav) .secnav a.on{border-bottom-color:var(--accent)}}
 .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font:500 .78rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .progress{position:fixed;left:0;top:0;height:3px;width:0;background:var(--accent);z-index:60}
 .note{border:1px dashed var(--accent);border-radius:12px;padding:1rem 1.1rem;background:var(--sheet);font-size:.98rem}

@@ -84,7 +84,7 @@
   /* Άρθρα: γραμμή προόδου ανάγνωσης και ενεργή ενότητα στα περιεχόμενα */
   var bar = $('.progress'), prose = $('article .prose');
   if (bar && prose) {
-    var links = $$('.toc a'), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var links = $$('.toc a[href^="#"]'), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
     var tick = function () {
       var r = prose.getBoundingClientRect(), total = r.height - innerHeight * 0.6;
       bar.style.width = Math.max(0, Math.min(1, -r.top / (total || 1))) * 100 + '%';
