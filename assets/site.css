@@ -476,3 +476,7 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:400}
 /* Επιλογή γλώσσας */
 .icon-btn.lang{font:700 .82rem var(--sans,inherit);letter-spacing:.04em;color:var(--ink);text-decoration:none}
 @media (max-width:360px){.ecl li{flex-wrap:wrap}}
+/* Πολιτική Απορρήτου: πίνακας σκοπών, στο κινητό μία κάρτα ανά περίπτωση */
+.prose table.pp{width:100%;margin-block:.4rem 1.2rem}.prose .pp th,.prose .pp td{border:0;border-bottom:1px solid var(--line);vertical-align:top;padding:.6rem .8rem .6rem 0;line-height:1.45}
+.prose .pp thead th{color:var(--accent-text)}.pp td>b{display:none}
+@media (max-width:700px){.pp thead{display:none}.pp,.pp tbody,.pp tr,.pp th,.pp td{display:block}.prose .pp tr{border-bottom:1px solid var(--line);padding:.8rem 0}.prose .pp th,.prose .pp td{border:0;padding:.15rem 0}.prose .pp tbody th{font-size:1.05rem}.pp td>b{display:block;font-weight:400;color:var(--accent-text);margin-top:.35rem}}
