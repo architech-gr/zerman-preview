@@ -81,6 +81,12 @@
     document.addEventListener('keydown', function (e) { if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); dlg.showModal(); input.focus(); render(); } });
   }
 
+  /* Σύνδεσμος προς ενότητα από άλλη σελίδα: η θέση ξαναβρίσκεται αφού στοιχηθεί το κείμενο και αλλάξουν τα ύψη */
+  if (location.hash.length > 1) addEventListener('load', function () { setTimeout(function () {
+    var t = null; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    if (t && Math.abs(t.getBoundingClientRect().top) < innerHeight) t.scrollIntoView();
+  }, 350); });
+
   /* Άρθρα: γραμμή προόδου ανάγνωσης και ενεργή ενότητα στα περιεχόμενα */
   var bar = $('.progress'), prose = $('article .prose');
   if (bar && prose) {

@@ -212,8 +212,11 @@ ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-
 .panel .big-tel{font:640 1.45rem var(--display);color:var(--ink);text-decoration:none;font-variant-numeric:tabular-nums}
 .toc a{font-size:.95rem;line-height:1.35;display:block;padding:.15rem 0 .15rem .7rem;border-left:2px solid var(--line)}
 .toc a.on{border-color:var(--accent);color:var(--accent-text)}
-/* μενού ενότητας (Το γραφείο): ίδιο πλαίσιο με τα περιεχόμενα· η τρέχουσα σελίδα με μαύρα γράμματα */
-.secnav a.on{color:var(--ink);font-weight:600}
+/* σελίδα «Το γραφείο»: κείμενο και ομάδα στην ίδια σελίδα, με «Περιεχόμενα» δεξιά όπως στην Έρευνα */
+.prose:has(>.team){max-width:none}.prose:has(>.team)>:not(.team){max-width:68ch}
+.prose .team{font-size:1rem;line-height:1.6}.prose .team h3{margin-top:0}.prose .team img{border:0;border-radius:0}
+.team .lead-eng h3{font-size:1.6rem;text-align:left}
+@media (max-width:920px){html:has(.secnav){scroll-padding-top:125px}}
 @media (min-width:921px){.layout .team{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .team article:not(.lead-eng),.layout .team article:nth-child(5){grid-column:auto!important}
 .layout .team article:last-child:nth-child(even){grid-column:1/-1!important;justify-self:center;width:calc(50% - .55rem)}}
 /* σε κινητό και tablet το μενού της ενότητας ανεβαίνει πάνω από το κείμενο, σε μία γραμμή, και μένει κάτω από την κεφαλίδα όσο κυλά η σελίδα */
