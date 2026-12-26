@@ -37,7 +37,7 @@ a:hover{text-decoration-thickness:2px}
 h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.012em}
 h1{font-size:clamp(2.1rem,1.3rem + 3.2vw,3.6rem);font-weight:640}
 h2{font-size:clamp(1.55rem,1.2rem + 1.4vw,2.2rem);font-weight:620}
-h3{font-size:1.2rem;font-weight:620}
+h3,h2.h3{font-size:1.2rem;font-weight:620}
 p{margin:0}
 ul,ol{margin:0;padding:0}
 .wrap{width:min(var(--w),100% - 2.5rem);margin-inline:auto}
@@ -109,6 +109,7 @@ ul,ol{margin:0;padding:0}
 .sub{display:none;position:absolute;left:0;top:100%;min-width:270px;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:.4rem;list-style:none;box-shadow:var(--shadow)}
 .nav>li:hover>.sub,.nav>li:focus-within>.sub{display:block}
 .sub a{font-weight:440;padding:.5rem .7rem}
+.exp-btn{display:none}
 .icon-btn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
 .icon-btn:hover{border-color:var(--ink)}
 .icon-btn svg{width:19px;height:19px}
@@ -120,7 +121,12 @@ ul,ol{margin:0;padding:0}
   .menu-btn{display:inline-grid}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--sheet);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:.6rem 1.25rem 1.2rem;max-height:calc(100dvh - 68px);overflow:auto}
   .nav.open{display:flex}
-  .sub{display:block;position:static;border:0;box-shadow:none;padding:0 0 .4rem .8rem;background:none;min-width:0}
+  /* οι υποσελίδες ανοίγουν και κλείνουν με το βέλος δίπλα στην ενότητα, μία ενότητα τη φορά */
+  .nav>li{display:flex;flex-wrap:wrap}.nav>li>a{flex:1}
+  .exp-btn{display:grid;place-items:center;width:46px;height:44px;border:0;border-radius:8px;background:none;color:var(--accent-text);cursor:pointer}
+  .exp-btn svg{width:20px;height:20px;transition:transform .2s}.exp-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .sub{position:static;flex:0 0 100%;border:0;box-shadow:none;padding:0 0 .4rem .8rem;background:none;min-width:0}
+  .nav>li:not(.exp)>.sub{display:none}.nav>li.exp>.sub{display:block}
   .head-call span{display:none}
 }
 
@@ -245,7 +251,7 @@ ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-
 /* --- λίστες άρθρων, ομάδα, έργα --- */
 .posts{display:flex;flex-direction:column}
 .post{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.4rem;padding:1.4rem 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.post:hover h3{color:var(--accent-text)}
+.post:hover h3,.post:hover h2{color:var(--accent-text)}
 .post .fig{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:.2rem;align-self:start}
 .post>div{display:flex;flex-direction:column;gap:.5rem}
 .post p{color:var(--muted);font-size:1rem;line-height:1.55}
@@ -262,6 +268,16 @@ ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
 .gallery img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
 .gallery a{display:block}
+/* προβολή φωτογραφιών έργων σε πλήρη οθόνη */
+dialog.lb{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(16,13,14,.95);color:#F0EBE8;overflow:hidden}
+dialog.lb::backdrop{background:none}
+.lb figure{margin:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 72px 0}
+.lb img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.lb figcaption{text-align:center;padding:.8rem 0 1.1rem;font-size:1rem}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(16,13,14,.55);color:inherit;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{background:#CB555D;border-color:#CB555D;color:#fff}.lb svg{width:22px;height:22px}
+.lb button[hidden]{display:none}.lb .x{top:10px;right:12px}.lb .pv{left:12px;top:calc(50% - 24px)}.lb .nx{right:12px;top:calc(50% - 24px)}
+@media (max-width:640px){.lb figure{padding:68px 0 64px}.lb .pv,.lb .nx{top:auto;bottom:12px}}
 .fb{display:block;width:100%}
 .card .fig .fb .art{height:100%}
 [hidden]{display:none!important}
@@ -459,3 +475,4 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:400}
 
 /* Επιλογή γλώσσας */
 .icon-btn.lang{font:700 .82rem var(--sans,inherit);letter-spacing:.04em;color:var(--ink);text-decoration:none}
+@media (max-width:360px){.ecl li{flex-wrap:wrap}}

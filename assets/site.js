@@ -37,6 +37,14 @@
     var open = nav.classList.toggle('open');
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  var expBtns = $$('.exp-btn');
+  function expand(btn) { expBtns.forEach(function (b) { var on = b === btn; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.parentNode.classList.toggle('exp', on); }); }
+  expBtns.forEach(function (b) { b.addEventListener('click', function () { expand(b.getAttribute('aria-expanded') === 'true' ? null : b); }); });
+  function closeMenu() { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); expand(null); }
+  if (menuBtn && nav) {
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menuBtn.focus(); } });
+    nav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.hash && a.pathname === location.pathname) closeMenu(); });
+  }
 
   /* Ωράριο: Δευτέρα–Παρασκευή 08:00–19:30, ώρα Ελλάδας */
   var st = $('.status');
@@ -55,15 +63,27 @@
   /* Αναζήτηση στα περιεχόμενα του site (ο κατάλογος βρίσκεται στο search-index.js) */
   var dlg = $('dialog.search');
   function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ς/g, 'σ'); }
+  /* Θέμα λέξης: αφαιρείται η κατάληξη, ώστε «άδειες», «αδειών» και «άδεια» να βρίσκουν τις ίδιες σελίδες */
+  var ENDS = (en ? 'ations ation ings ing ies ied ed es s y e' : 'ματων ματοσ ματα εισ εων εωσ ουσ ων οσ ου οι εσ ησ ασ μα ισ ο α η ε ι υ').split(' ');
+  function stem(w) {
+    for (var i = 0; i < ENDS.length; i++) { var n = w.length - ENDS[i].length; if (n >= 4 && w.slice(n) === ENDS[i]) return w.slice(0, n); }
+    return w;
+  }
+  /* « λέξη λέξη …»: κάθε λέξη με κενό μπροστά, και τα αρκτικόλεξα χωρίς τελείες (Π.Ε.Α. → πεα) */
+  function words(s) { s = norm(s); return ' ' + (s + ' ' + s.replace(/\./g, '')).replace(/[^a-z0-9\u0370-\u03ff]+/g, ' ') + ' '; }
   if (dlg && window.ZERMAN_INDEX) {
     var input = $('input', dlg), list = $('ol', dlg), empty = $('.empty', dlg);
     var render = function () {
-      var q = norm(input.value.trim()).split(/\s+/).filter(Boolean);
+      var q = norm(input.value).replace(/\./g, '').split(/[^a-z0-9\u0370-\u03ff]+/).filter(Boolean);
       list.innerHTML = '';
       if (!q.length) { empty.hidden = false; empty.textContent = L('Γράψτε τι ψάχνετε, π.χ. «ταυτότητα κτιρίου» ή «προ του 1955».', 'Type what you are looking for, e.g. “building identity” or “appeal”.'); return; }
       var hits = window.ZERMAN_INDEX.map(function (d) {
-        var hay = norm(d.t + ' ' + d.x), title = norm(d.t), score = 0;
-        for (var i = 0; i < q.length; i++) { if (hay.indexOf(q[i]) < 0) return null; score += title.indexOf(q[i]) > -1 ? 3 : 1; }
+        if (!d.w) { d.w = words(d.t + ' ' + d.x); d.v = words(d.t); }
+        var score = 0;
+        for (var i = 0; i < q.length; i++) {
+          if (d.w.indexOf(' ' + q[i]) > -1) score += d.v.indexOf(' ' + q[i]) > -1 ? 4 : 2;
+          else { var r = ' ' + stem(q[i]); if (d.w.indexOf(r) < 0) return null; score += d.v.indexOf(r) > -1 ? 3 : 1; }
+        }
         return { d: d, s: score };
       }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 12);
       empty.hidden = hits.length > 0;
@@ -108,6 +128,39 @@
     var c = b.getAttribute('data-cat');
     $$('[data-cat-item]').forEach(function (it) { it.hidden = !(c === 'all' || it.getAttribute('data-cat-item') === c); });
   });
+
+  /* Φωτογραφίες έργων: προβολή σε πλήρη οθόνη με επόμενη και προηγούμενη (κουμπιά, βέλη πληκτρολογίου, σύρσιμο) */
+  var shots = $$('.gallery a');
+  if (shots.length && window.HTMLDialogElement) {
+    var lb = document.createElement('dialog'), at = 0, x0 = null, svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    lb.className = 'lb'; lb.setAttribute('aria-label', L('Φωτογραφίες έργου', 'Project photographs'));
+    lb.innerHTML = '<figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>' +
+      '<button type="button" class="pv" aria-label="' + L('Προηγούμενη φωτογραφία', 'Previous photograph') + '">' + svg('M15 5l-7 7 7 7') + '</button>' +
+      '<button type="button" class="nx" aria-label="' + L('Επόμενη φωτογραφία', 'Next photograph') + '">' + svg('M9 5l7 7-7 7') + '</button>' +
+      '<button type="button" class="x" aria-label="' + L('Κλείσιμο', 'Close') + '">' + svg('M6 6l12 12M18 6L6 18') + '</button>';
+    document.body.appendChild(lb);
+    var big = $('img', lb), cap = $('figcaption', lb);
+    var show = function (i) {
+      at = (i + shots.length) % shots.length;
+      var th = $('img', shots[at]);
+      big.src = shots[at].href; big.alt = th ? th.alt : '';
+      cap.textContent = (at + 1) + ' / ' + shots.length;
+      if (shots.length > 1) new Image().src = shots[(at + 1) % shots.length].href;
+    };
+    if (shots.length < 2) $('.pv', lb).hidden = $('.nx', lb).hidden = true;
+    shots.forEach(function (a, i) { a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); show(i); lb.showModal(); root.style.overflow = 'hidden';
+    }); });
+    $('.pv', lb).addEventListener('click', function () { show(at - 1); });
+    $('.nx', lb).addEventListener('click', function () { show(at + 1); });
+    $('.x', lb).addEventListener('click', function () { lb.close(); });
+    $('figure', lb).addEventListener('click', function (e) { if (e.target !== big) lb.close(); });
+    lb.addEventListener('close', function () { root.style.overflow = ''; shots[at].focus(); });
+    lb.addEventListener('keydown', function (e) { if (shots.length > 1 && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); show(at + (e.key === 'ArrowLeft' ? -1 : 1)); } });
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 === null || shots.length < 2) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) show(at + (dx > 0 ? -1 : 1)); });
+  }
 
   /* Αντιγραφή διεύθυνσης */
   $$('[data-copy]').forEach(function (b) {
