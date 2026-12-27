@@ -13,7 +13,7 @@
 
 :root{
   --paper:#F3F4F1; --sheet:#FFFFFF; --wash:#E8EAE4; --ink:#1E1A1C; --muted:#5A5356; --line:#D3D5CD;
-  --accent:#CB555D; --accent-text:#A63A43; --deep:#682F35; --on-accent:#FFFFFF;
+  --accent:#CB555D; --btn:#C44A53; --accent-text:#A63A43; --deep:#682F35; --on-accent:#FFFFFF;
   --display:Calibri,"Carlito","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
   --w:1160px; --r:14px; --shadow:0 1px 0 rgba(30,26,28,.04),0 12px 32px -18px rgba(30,26,28,.28);
@@ -21,10 +21,10 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#161315; --sheet:#1F1B1D; --wash:#2A2427; --ink:#F0EBE8; --muted:#B5ABAD; --line:#3B3336;
-  --accent:#E0737A; --accent-text:#F09CA1; --deep:#3A1F23; --on-accent:#1A1214; --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}}
+  --accent:#E0737A; --btn:#E0737A; --accent-text:#F09CA1; --deep:#3A1F23; --on-accent:#1A1214; --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#161315; --sheet:#1F1B1D; --wash:#2A2427; --ink:#F0EBE8; --muted:#B5ABAD; --line:#3B3336;
-  --accent:#E0737A; --accent-text:#F09CA1; --deep:#3A1F23; --on-accent:#1A1214; --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}
+  --accent:#E0737A; --btn:#E0737A; --accent-text:#F09CA1; --deep:#3A1F23; --on-accent:#1A1214; --shadow:0 12px 32px -18px rgba(0,0,0,.7); color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 *,*::before,*::after{box-sizing:border-box}
@@ -49,7 +49,7 @@ ul,ol{margin:0;padding:0}
 .stack{display:flex;flex-direction:column;gap:1rem}
 .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.15rem;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);font-weight:560;text-decoration:none;line-height:1.2;background:transparent;cursor:pointer;font-family:inherit;font-size:1rem}
 .btn:hover{background:var(--ink);color:var(--paper)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary{background:var(--btn);border-color:var(--btn);color:var(--on-accent)}
 .btn.primary:hover{background:var(--deep);border-color:var(--deep);color:#fff}
 .btn svg{width:1.05em;height:1.05em;flex:none}
 .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
