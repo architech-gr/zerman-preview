@@ -294,6 +294,10 @@ dialog.lb::backdrop{background:none}
 .form label{display:flex;flex-direction:column;gap:.35rem;font-weight:540;font-size:.95rem}
 .form input,.form textarea,.form select{font:inherit;padding:.75rem .85rem;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);width:100%}
 .form textarea{min-height:140px;resize:vertical}
+.form .cf-trap{position:absolute;left:-9999px;width:1px;height:1px}
+.form .cf-ok,.form .cf-bad{padding:.8rem 1rem;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+.form .cf-bad{border-color:var(--accent,#c44a52)}
+.form button[disabled]{opacity:.6}
 .hours{border-collapse:collapse;width:100%}.hours td{padding:.35rem 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
 /* --- υποσέλιδο --- */

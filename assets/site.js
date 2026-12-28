@@ -171,18 +171,28 @@
     });
   });
 
-  /* Φόρμα επικοινωνίας: ανοίγει έτοιμο μήνυμα στο πρόγραμμα email του επισκέπτη. Δεν αποστέλλεται τίποτα από το site. */
+  /* Φόρμα επικοινωνίας: στέλνει στο /minima.php. Αν αποτύχει, δίνει έτοιμο μήνυμα για το πρόγραμμα email και το τηλέφωνο. */
   var f = $('#contact-form');
   if (f) f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (id) { return (document.getElementById(id).value || '').trim(); };
-    var body = v('cf-message') + '\n\n' + v('cf-name') + (v('cf-phone') ? L('\nΤηλ.: ', '\nTel.: ') + v('cf-phone') : '');
-    var to = f.getAttribute('data-to'), tel = f.getAttribute('data-tel');
-    if (!to) { var o2 = $('#cf-out'); o2.hidden = false; o2.textContent = L('Καλέστε μας στο ', 'Call us on ') + tel + '.'; return; }
-    var href = 'mailto:' + to + '?subject=' + encodeURIComponent(v('cf-topic') || L('Επικοινωνία από το zerman.gr', 'Enquiry from zerman.gr')) + '&body=' + encodeURIComponent(body);
-    var out = $('#cf-out'); out.hidden = false;
-    out.innerHTML = L('Ανοίγει το πρόγραμμα email σας με έτοιμο το μήνυμα. Αν δεν ανοίξει, στείλτε το στο ', 'Your email program opens with the message ready. If it does not, send it to ') + '<a href="' + href + '">' + to + '</a>' + L(' ή καλέστε στο ', ' or call ') + tel + '.';
-    location.href = href;
+    var out = $('#cf-out'), btn = $('button[type=submit]', f) || f.querySelector('button'), to = f.getAttribute('data-to'), tel = f.getAttribute('data-tel');
+    var show = function (cls, txt) { out.hidden = false; out.className = 'note ' + cls; out.textContent = txt; };
+    var fail = function () {
+      if (!to) { show('cf-bad', L('Το μήνυμα δεν στάλθηκε. Καλέστε μας στο ', 'The message was not sent. Call us on ') + tel + '.'); return; }
+      show('cf-bad', L('Το μήνυμα δεν στάλθηκε. Στείλτε το από το δικό σας email στο ', 'The message was not sent. Send it from your own email to '));
+      var a = document.createElement('a');
+      a.href = 'mailto:' + to + '?subject=' + encodeURIComponent(v('cf-topic')) + '&body=' + encodeURIComponent(v('cf-message') + '\n\n' + v('cf-name') + (v('cf-phone') ? L('\nΤηλ.: ', '\nTel.: ') + v('cf-phone') : ''));
+      a.textContent = to; out.appendChild(a); out.appendChild(document.createTextNode(L(' ή καλέστε στο ', ' or call ') + tel + '.'));
+    };
+    if (f.getAttribute('data-demo')) { show('cf-ok', L('Δοκιμαστικό site: η φόρμα είναι σωστά συμπληρωμένη, αλλά από εδώ δεν στέλνεται μήνυμα.', 'Test site: the form is filled in correctly, but no message is sent from here.')); return; }
+    var data = new FormData(f); data.append('lang', document.documentElement.lang);
+    btn.disabled = true; show('', L('Αποστολή…', 'Sending…'));
+    fetch(f.getAttribute('action'), { method: 'POST', body: data }).then(function (r) { return r.text().then(function (t) {
+      if (r.ok && t.trim() === 'ok') { show('cf-ok', L('Το μήνυμα στάλθηκε. Θα σας απαντήσουμε στο ', 'Your message has been sent. We will reply to ') + v('cf-email') + '.'); f.reset(); }
+      else if (r.status === 422) show('cf-bad', t);
+      else fail();
+    }); }).catch(fail).then(function () { btn.disabled = false; });
   });
 })();
 
