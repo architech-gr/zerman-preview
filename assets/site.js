@@ -281,3 +281,15 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("run",e.isIntersecting)})},{threshold:.2});
   document.querySelectorAll("svg.art").forEach(function(s){if(s.querySelector(".mv"))io.observe(s)});
 })();
+
+/* Βίντεο αρχικής: ο αναπαραγωγέας του YouTube μπαίνει μόνο όταν πατηθεί η εικόνα */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a[data-yt]");
+  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  var f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
+  f.title=a.getAttribute("aria-label");f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";f.allowFullscreen=true;
+  f.referrerPolicy="strict-origin-when-cross-origin";
+  a.parentNode.replaceChild(f,a);f.focus();
+});
