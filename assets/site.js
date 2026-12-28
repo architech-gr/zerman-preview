@@ -218,9 +218,17 @@
       if(k>=2&&l-k>=3)o.push(k)}
     return o;
   }
+  /* Μερικοί browsers δεν αλλάζουν γραμμή στο <wbr> όταν ισχύει nowrap και το κείμενο βγαίνει έξω από το πλαίσιο (28.12.2026).
+     Εκεί μπαίνει <br> και τα κενά ορίζονται ρητά. */
+  var WBR=null;
+  function wbrOk(){
+    if(WBR===null){var d=document.createElement("div");d.style.cssText="position:absolute;visibility:hidden;width:1px;white-space:nowrap;font:16px/20px sans-serif";
+      d.innerHTML='<span>aa</span><wbr class="jb"><span>bb</span>';document.body.appendChild(d);WBR=d.offsetHeight>30;d.remove()}
+    return WBR;
+  }
   function undo(p){
     if(!p._j)return;p._j=0;p.style.whiteSpace=p.style.textAlign=p.style.hyphens="";
-    p.querySelectorAll("wbr.jb,i.jh").forEach(function(e){e.remove()});
+    p.querySelectorAll("wbr.jb,br.jb,i.jh").forEach(function(e){e.remove()});
     p.querySelectorAll("span.jl").forEach(function(e){while(e.firstChild)e.parentNode.insertBefore(e.firstChild,e);e.remove()});
     p.normalize();
   }
@@ -249,32 +257,33 @@
     B.push({t:e,s:e,h:0,g:g,end:1});
     var c=document.createElement("i");c.className="jh";p.appendChild(c);var hw=c.getBoundingClientRect().width;c.remove();
     B.forEach(function(b,k){if(k)b.r=X(b.t-1,1);if(!b.end&&k)b.x=X(b.s)});
-    var N=B.length,C=[0],P=[-1],L=[0],G=[0],sp=.23*fs;
+    var N=B.length,C=[0],P=[-1],L=[0],G=[0],S=[0],sp=.23*fs;
     for(j=1;j<N;j++){C[j]=1e12;P[j]=-1;
       for(i=j-1;i>=0;i--){
         var nat=B[j].r-B[i].x+(B[j].h?hw:0),ch=B[j].t-B[i].s,free=W-nat;if(free<-LS*fs*ch)break;if(C[i]>=1e12)continue;
-        var gp=0,gaps=B[j].g-B[i].g-(B[i].h||B[i].t===B[i].s||!i?0:1),ls=0,cost;
+        var gp=0,ws=0,gaps=B[j].g-B[i].g-(B[i].h||B[i].t===B[i].s||!i?0:1),ls=0,cost;
         if(B[j].end){ls=free<0?free/ch/fs:0;cost=free>W*.8?60:0;if(free>W*.88)cost=400}
         else{ls=Math.max(-LS,Math.min(LS,free/ch/fs*(free<0?1:.45)));var ex=gaps>0?(free-ls*fs*ch)/gaps/sp:99;
           if(ex>.75&&gaps>0){ls=Math.min(.03,(free-.75*sp*gaps)/ch/fs);ex=(free-ls*fs*ch)/gaps/sp}
-          gp=gaps>0?.23+ex*.23+ls:9;cost=Math.pow(Math.abs(ex)*3+1,4)+Math.pow(ls*60,4)+(B[j].h>1?90:B[j].h?25:0)+(B[j].h&&B[i].h?120:0)}
-        cost+=C[i];if(cost<C[j]){C[j]=cost;P[j]=i;L[j]=ls;G[j]=gp}
+          gp=gaps>0?.23+ex*.23+ls:9;ws=gaps>0?ex*sp:0;cost=Math.pow(Math.abs(ex)*3+1,4)+Math.pow(ls*60,4)+(B[j].h>1?90:B[j].h?25:0)+(B[j].h&&B[i].h?120:0)}
+        cost+=C[i];if(cost<C[j]){C[j]=cost;P[j]=i;L[j]=ls;G[j]=gp;S[j]=ws}
       }}
     if(P[N-1]<0){undo(p);return}
     var mx=0;for(j=N-1;j>0;j=P[j])mx=Math.max(mx,G[j]);if(mx>.6){undo(p);p._j=1;p.style.textAlign="left";return} /* πολύ σύντομο ή στενό κείμενο: καλύτερα αριστερά παρά με κενά */
-    var lines=[];for(j=N-1;j>0;j=P[j])lines.unshift({a:B[P[j]].s,b:B[j].s,h:B[j].h,ls:L[j],end:B[j].end});
+    var lines=[];for(j=N-1;j>0;j=P[j])lines.unshift({a:B[P[j]].s,b:B[j].s,h:B[j].h,ls:L[j],ws:S[j],end:B[j].end});
     /* εφαρμογή */
-    var off=0;nodes.forEach(function(n){
+    var ok=wbrOk(),off=0;nodes.forEach(function(n){
       var len=n.data.length,f=document.createDocumentFragment();
       lines.forEach(function(l){
         var u=Math.max(l.a,off),z=Math.min(l.end?1e9:l.b,off+len);if(l===lines[0])u=off;if(u>=z)return;
-        var s=document.createElement("span");s.className="jl";if(l.ls)s.style.letterSpacing=l.ls.toFixed(4)+"em";s.textContent=n.data.slice(u-off,z-off);
+        var s=document.createElement("span");s.className="jl";if(l.ls)s.style.letterSpacing=l.ls.toFixed(4)+"em";if(!ok&&l.ws>0)s.style.wordSpacing=l.ws.toFixed(3)+"px";s.textContent=n.data.slice(u-off,z-off);
         f.appendChild(s);
         if(!l.end&&l.b<=off+len&&l.b>off){if(l.h){var y=document.createElement("i");y.className="jh";y.setAttribute("aria-hidden","true");f.appendChild(y)}
-          var k=document.createElement("wbr");k.className="jb";f.appendChild(k)}
+          var k=document.createElement(ok?"wbr":"br");k.className="jb";f.appendChild(k)}
       });
       n.parentNode.replaceChild(f,n);off+=len});
-    p.style.textAlign="justify";
+    if(ok)p.style.textAlign="justify";
+    if(p.scrollWidth>p.clientWidth+1){undo(p);p.style.textAlign="left"}      /* δικλίδα: ποτέ κείμενο έξω από το πλαίσιο */
   }
   function run(root){(root||document).querySelectorAll(SEL).forEach(fit)}
   var t,W=innerWidth;
