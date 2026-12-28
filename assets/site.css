@@ -224,8 +224,8 @@ ul.linklist,.prose ul.linklist{list-style:none;padding-left:0;display:flex;flex-
 .prose .team{font-size:1rem;line-height:1.6}.prose .team h3{margin-top:0}.prose .team img{border:0;border-radius:0}
 .team .lead-eng h3{font-size:1.6rem;text-align:left}
 @media (max-width:920px){html:has(.secnav){scroll-padding-top:125px}}
-@media (min-width:921px){.layout .team{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .team article:not(.lead-eng),.layout .team article:nth-child(5){grid-column:auto!important}
-.layout .team article:last-child:nth-child(even){grid-column:1/-1!important;justify-self:center;width:calc(50% - .55rem)}}
+@media (min-width:921px){.layout .team{grid-template-columns:repeat(2,minmax(0,1fr))}.layout .team article:not(.lead-eng),.layout .team article:nth-child(5){grid-column:auto!important}}
+.prose .team-h{margin:1.6rem 0 .9rem}.prose .team+.team-h{margin-top:2.4rem}
 /* σε κινητό και tablet το μενού της ενότητας ανεβαίνει πάνω από το κείμενο, σε μία γραμμή, και μένει κάτω από την κεφαλίδα όσο κυλά η σελίδα */
 @media (max-width:920px){.layout:has(.secnav) .side{display:contents}
 .layout:has(.secnav) .secnav{order:-1;position:sticky;top:calc(var(--head-h,70px) + .5rem);z-index:30;padding:.6rem 1rem;border-radius:12px;box-shadow:0 6px 18px -12px rgba(0,0,0,.45)}
