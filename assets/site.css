@@ -460,21 +460,20 @@ main p a:not(.btn):not(.big-tel),.prose li a,.ans a{font-weight:400}
 @keyframes mv-tgraph{0%,6%{transform:translate(var(--tx),var(--ty)) scale(var(--k))}48%,62%{transform:none}96%,100%{transform:translate(var(--tx),var(--ty)) scale(var(--k))}}
 @keyframes mv-blink{0%,40%,100%{opacity:1}20%{opacity:.25}}
 @keyframes mv-fade{0%,100%{opacity:1}50%{opacity:.4}}
-/* ανελκυστήρας (art.home): η γραμμή σαρώνει, σκάβει, και ανεβαίνοντας χτίζει το φρεάτιο */
-.run [class*="mv-el-"]{animation-duration:14s;animation-timing-function:linear;transform-box:view-box}
-.run .mv-el-line{animation-name:mv-el-line;transform-origin:160px 0}.run .mv-el-soil{animation-name:mv-el-soil}.run .mv-el-dig{animation-name:mv-el-dig}.run .mv-el-pit{animation-name:mv-el-pit}.run .mv-el-slab{animation-name:mv-el-slab}
-.run .mv-el-shaft{animation-name:mv-el-shaft}.run .mv-el-fill,.run .mv-el-low{animation-name:mv-el-low}.run .mv-el-high{animation-name:mv-el-high}.run .mv-el-top{animation-name:mv-el-top}.run .mv-el-rope{animation-name:mv-el-rope}.run .mv-el-car{animation-name:mv-el-car}
-@keyframes mv-el-line{0%{transform:translate(0,22px);opacity:0}3%{transform:translate(0,22px);opacity:1}17%{transform:translate(0,178px);opacity:1;animation-timing-function:ease-in-out}22%{transform:translate(29.5px,178px) scaleX(.18);opacity:1}35%,38%{transform:translate(29.5px,206px) scaleX(.18);opacity:1}42%{transform:translate(29.5px,198px) scaleX(.18);opacity:1}62%{transform:translate(29.5px,75px) scaleX(.18);opacity:1}66%,100%{transform:translate(29.5px,75px) scaleX(.18);opacity:0}}
-@keyframes mv-el-soil{0%,22%{opacity:1}24%,96%{opacity:0}100%{opacity:1}}
-@keyframes mv-el-dig{0%,22%{transform:scaleY(0);opacity:1}35%,93%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
-@keyframes mv-el-pit{0%,29%{opacity:0}36%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes mv-el-slab{0%,38%{opacity:0}42%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes mv-el-shaft{0%,42%{transform:scaleY(0);opacity:1}62%,93%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
-@keyframes mv-el-low{0%,50%{opacity:0}53%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes mv-el-high{0%,59%{opacity:0}62%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes mv-el-top{0%,61.5%{opacity:0}62.5%,93%{opacity:1}97%,100%{opacity:0}}
-@keyframes mv-el-rope{0%,64%{transform:scaleY(7.75);opacity:0}67%{transform:scaleY(7.75);opacity:1}70%{transform:scaleY(7.75);opacity:1;animation-timing-function:ease-in-out}83%,93%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
-@keyframes mv-el-car{0%,64%{transform:translateY(54px);opacity:0}67%{transform:translateY(54px);opacity:1}70%{transform:translateY(54px);opacity:1;animation-timing-function:ease-in-out}83%,93%{transform:none;opacity:1}97%,100%{transform:none;opacity:0}}
+/* ανελκυστήρας (art.home): σκάβεται η θεμελίωση, υψώνεται το φρεάτιο, ανεβαίνει ο θάλαμος */
+.run [class*="mv-el-"]{animation-duration:11s;animation-timing-function:linear;transform-box:view-box}
+.run .mv-el-soil{animation-name:mv-el-soil}.run .mv-el-dig{animation-name:mv-el-dig}.run .mv-el-floor{animation-name:mv-el-floor}.run .mv-el-pit{animation-name:mv-el-pit}.run .mv-el-slab{animation-name:mv-el-slab}.run .mv-el-shaft{animation-name:mv-el-shaft}.run .mv-el-high{animation-name:mv-el-high}.run .mv-el-top{animation-name:mv-el-top}.run .mv-el-rope{animation-name:mv-el-rope}.run .mv-el-car{animation-name:mv-el-car}.run .mv-el-fill,.run .mv-el-low{animation-name:mv-el-low}
+@keyframes mv-el-soil{0%,3%{opacity:1}5%,96%{opacity:0}100%{opacity:1}}
+@keyframes mv-el-dig{0%,4%{transform:scaleY(0);opacity:1}22%,92%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-el-floor{0%,3%{transform:translateY(-28px);opacity:0}4%{transform:translateY(-28px);opacity:1}22%,28%{transform:none;opacity:1}32%,100%{transform:none;opacity:0}}
+@keyframes mv-el-shaft{0%,33%{transform:scaleY(0);opacity:1}55%,92%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-el-top{0%,32%{transform:translateY(123px);opacity:0}33%{transform:translateY(123px);opacity:1}55%,92%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-el-pit{0%,15%{opacity:0}23%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes mv-el-slab{0%,26%{opacity:0}31%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes mv-el-low{0%,41.5%{opacity:0}44%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes mv-el-high{0%,51.5%{opacity:0}54%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes mv-el-rope{0%,56%{transform:scaleY(7.75);opacity:0}59%{transform:scaleY(7.75);opacity:1}62%{transform:scaleY(7.75);opacity:1;animation-timing-function:ease-in-out}78%,92%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
+@keyframes mv-el-car{0%,56%{transform:translateY(54px);opacity:0}59%{transform:translateY(54px);opacity:1}62%{transform:translateY(54px);opacity:1;animation-timing-function:ease-in-out}78%,92%{transform:none;opacity:1}96%,100%{transform:none;opacity:0}}
 @media (prefers-reduced-motion:reduce){.run .mv{animation:none!important}}
 
 /* Αξιοπιστία: βαθμολογία Google και πιστοποιήσεις */
