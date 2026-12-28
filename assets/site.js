@@ -126,7 +126,7 @@
     var b = e.target.closest('button'); if (!b) return;
     $$('button', fl).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var c = b.getAttribute('data-cat');
-    $$('[data-cat-item]').forEach(function (it) { it.hidden = !(c === 'all' || it.getAttribute('data-cat-item') === c); });
+    $$('[data-cat-item]').forEach(function (it) { it.hidden = !(c === 'all' || it.getAttribute('data-cat-item').split('|').indexOf(c) >= 0); });
   });
 
   /* Φωτογραφίες έργων: προβολή σε πλήρη οθόνη με επόμενη και προηγούμενη (κουμπιά, βέλη πληκτρολογίου, σύρσιμο) */
